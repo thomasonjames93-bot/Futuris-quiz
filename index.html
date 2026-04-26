@@ -1,46 +1,55 @@
-<div style="font-family: 'Lato Light', Arial, sans-serif; max-width: 750px; margin: auto; line-height: 1.6; border: 2px solid #002B5B; border-radius: 8px; padding: 20px; background: #fdfdfd; color: #002B5B;">
+<!DOCTYPE html>
+<html>
+<head>
+<title>Futuris English Quiz</title>
+</head>
 
-  <h3>Unit 1 Interactive Quiz – Natural Introductions</h3>
+<body style="font-family: 'Lato Light', Arial, sans-serif; max-width: 750px; margin: auto; line-height: 1.6; border: 2px solid #002B5B; border-radius: 8px; padding: 20px; background: #fdfdfd; color: #002B5B;">
 
-  <p><em>
-    Put the words in the correct order to make a natural business introduction.<br>
-    単語を正しい順番に並べ替えて、自然なビジネス自己紹介を作りましょう。
-  </em></p>
+<h3>Unit 1 Interactive Quiz – Natural Introductions</h3>
 
-  <div id="quizContainer"></div>
+<p><em>
+Put the words in the correct order to make a natural business introduction.<br>
+単語を正しい順番に並べ替えて、自然なビジネス自己紹介を作りましょう。
+</em></p>
 
-</div>
+<div id="quizContainer"></div>
 
 <script>
 const quizzes = [
-  {
-    title: "1. Meeting a new colleague / 新しい同僚に会う",
-    instruction: "Make this phrase: Nice to meet you.",
-    jp: "「Nice to meet you.」を作りましょう。",
-    words: ["meet", "Nice", "you.", "to"],
-    correct: ["Nice", "to", "meet", "you."]
-  },
-  {
-    title: "2. Networking at a company event / 会社イベントでの交流",
-    instruction: "Make a simple introduction with your company and job.",
-    jp: "会社と仕事を入れた簡単な自己紹介を作りましょう。",
-    words: ["marketing.", "I", "ABC", "at", "work", "in", "Company"],
-    correct: ["I", "work", "at", "ABC", "Company", "in", "marketing."]
-  },
-  {
-    title: "3. First day in a team meeting / チームミーティング初日",
-    instruction: "Introduce yourself to the team.",
-    jp: "チームに自己紹介をしましょう。",
-    words: ["forward", "working", "I", "with", "look", "you.", "to"],
-    correct: ["I", "look", "forward", "to", "working", "with", "you."]
-  },
-  {
-    title: "4. Meeting a client / クライアントに会う",
-    instruction: "Introduce yourself and give your business card.",
-    jp: "自己紹介をして名刺を渡しましょう。",
-    words: ["business", "Here", "card.", "my", "is"],
-    correct: ["Here", "is", "my", "business", "card."]
-  }
+
+{
+  title: "1. Meeting a new colleague / 新しい同僚に会う",
+  instruction: "Make this phrase: Nice to meet you.",
+  jp: "「Nice to meet you.」を作りましょう。",
+  words: ["meet", "Nice", "you.", "to"],
+  correct: ["Nice", "to", "meet", "you."]
+},
+
+{
+  title: "2. Networking at a company event / 会社イベントでの交流",
+  instruction: "Make a simple introduction with your company and job.",
+  jp: "会社と仕事を入れた簡単な自己紹介を作りましょう。",
+  words: ["marketing.", "I", "ABC", "at", "work", "in", "Company"],
+  correct: ["I", "work", "at", "ABC", "Company", "in", "marketing."]
+},
+
+{
+  title: "3. First day in a team meeting / チームミーティング初日",
+  instruction: "Introduce yourself to the team.",
+  jp: "チームに自己紹介をしましょう。",
+  words: ["forward", "working", "I", "with", "look", "you.", "to"],
+  correct: ["I", "look", "forward", "to", "working", "with", "you."]
+},
+
+{
+  title: "4. Talking about your experience / 経験について話す",
+  instruction: "Make a sentence about your work experience.",
+  jp: "自分の仕事の経験について文を作りましょう。",
+  words: ["years", "I", "have", "experience", "8", "in", "sales", "working"],
+  correct: ["I", "have", "8", "years", "experience", "working", "in", "sales"]
+}
+
 ];
 
 const container = document.getElementById("quizContainer");
@@ -68,7 +77,7 @@ quizzes.forEach((quiz, index) => {
     </ul>
 
     <button onclick="checkOrder('${quizId}', ${index})"
-      style="font-family: 'Lato Light', Arial, sans-serif; margin-top: 10px; padding: 10px 18px; border: none; background:#FFD700; color:#002B5B; border-radius:4px; font-weight:bold; cursor:pointer;">
+      style="margin-top: 10px; padding: 10px 18px; border: none; background:#FFD700; color:#002B5B; border-radius:4px; font-weight:bold; cursor:pointer;">
       Check Answer / 答え合わせ
     </button>
 
@@ -86,15 +95,15 @@ function makeDraggable(list) {
   list.addEventListener("dragstart", function(e) {
     dragged = e.target;
     e.target.style.opacity = 0.5;
-  }, false);
+  });
 
   list.addEventListener("dragend", function(e) {
     e.target.style.opacity = "";
-  }, false);
+  });
 
   list.addEventListener("dragover", function(e) {
     e.preventDefault();
-  }, false);
+  });
 
   list.addEventListener("drop", function(e) {
     e.preventDefault();
@@ -110,7 +119,7 @@ function makeDraggable(list) {
         e.target.before(dragged);
       }
     }
-  }, false);
+  });
 }
 
 function checkOrder(listId, quizIndex) {
@@ -135,3 +144,6 @@ function checkOrder(listId, quizIndex) {
   }
 }
 </script>
+
+</body>
+</html>
