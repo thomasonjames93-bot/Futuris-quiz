@@ -1,0 +1,137 @@
+<div style="font-family: 'Lato Light', Arial, sans-serif; max-width: 750px; margin: auto; line-height: 1.6; border: 2px solid #002B5B; border-radius: 8px; padding: 20px; background: #fdfdfd; color: #002B5B;">
+
+  <h3>Unit 1 Interactive Quiz – Natural Introductions</h3>
+
+  <p><em>
+    Put the words in the correct order to make a natural business introduction.<br>
+    単語を正しい順番に並べ替えて、自然なビジネス自己紹介を作りましょう。
+  </em></p>
+
+  <div id="quizContainer"></div>
+
+</div>
+
+<script>
+const quizzes = [
+  {
+    title: "1. Meeting a new colleague / 新しい同僚に会う",
+    instruction: "Make this phrase: Nice to meet you.",
+    jp: "「Nice to meet you.」を作りましょう。",
+    words: ["meet", "Nice", "you.", "to"],
+    correct: ["Nice", "to", "meet", "you."]
+  },
+  {
+    title: "2. Networking at a company event / 会社イベントでの交流",
+    instruction: "Make a simple introduction with your company and job.",
+    jp: "会社と仕事を入れた簡単な自己紹介を作りましょう。",
+    words: ["marketing.", "I", "ABC", "at", "work", "in", "Company"],
+    correct: ["I", "work", "at", "ABC", "Company", "in", "marketing."]
+  },
+  {
+    title: "3. First day in a team meeting / チームミーティング初日",
+    instruction: "Introduce yourself to the team.",
+    jp: "チームに自己紹介をしましょう。",
+    words: ["forward", "working", "I", "with", "look", "you.", "to"],
+    correct: ["I", "look", "forward", "to", "working", "with", "you."]
+  },
+  {
+    title: "4. Meeting a client / クライアントに会う",
+    instruction: "Introduce yourself and give your business card.",
+    jp: "自己紹介をして名刺を渡しましょう。",
+    words: ["business", "Here", "card.", "my", "is"],
+    correct: ["Here", "is", "my", "business", "card."]
+  }
+];
+
+const container = document.getElementById("quizContainer");
+
+quizzes.forEach((quiz, index) => {
+  const quizId = "quiz" + index;
+
+  const section = document.createElement("div");
+  section.style.marginTop = "30px";
+  section.style.padding = "15px";
+  section.style.border = "1px solid #002B5B";
+  section.style.borderRadius = "6px";
+  section.style.background = "#ffffff";
+
+  section.innerHTML = `
+    <h4>${quiz.title}</h4>
+    <p><strong>${quiz.instruction}</strong><br>${quiz.jp}</p>
+
+    <ul id="${quizId}" style="list-style-type: none; padding: 0;">
+      ${quiz.words.map(word => `
+        <li draggable="true" style="margin: 8px 0; padding: 10px; border: 1px solid #002B5B; border-radius: 4px; background: #fff; color: #002B5B; cursor: move;">
+          ${word}
+        </li>
+      `).join("")}
+    </ul>
+
+    <button onclick="checkOrder('${quizId}', ${index})"
+      style="font-family: 'Lato Light', Arial, sans-serif; margin-top: 10px; padding: 10px 18px; border: none; background:#FFD700; color:#002B5B; border-radius:4px; font-weight:bold; cursor:pointer;">
+      Check Answer / 答え合わせ
+    </button>
+
+    <div id="${quizId}Result" style="margin-top: 15px; font-weight: bold;"></div>
+  `;
+
+  container.appendChild(section);
+
+  makeDraggable(document.getElementById(quizId));
+});
+
+function makeDraggable(list) {
+  let dragged;
+
+  list.addEventListener("dragstart", function(e) {
+    dragged = e.target;
+    e.target.style.opacity = 0.5;
+  }, false);
+
+  list.addEventListener("dragend", function(e) {
+    e.target.style.opacity = "";
+  }, false);
+
+  list.addEventListener("dragover", function(e) {
+    e.preventDefault();
+  }, false);
+
+  list.addEventListener("drop", function(e) {
+    e.preventDefault();
+
+    if (e.target.tagName === "LI" && e.target !== dragged) {
+      let items = Array.from(list.querySelectorAll("li"));
+      let draggedIndex = items.indexOf(dragged);
+      let targetIndex = items.indexOf(e.target);
+
+      if (draggedIndex < targetIndex) {
+        e.target.after(dragged);
+      } else {
+        e.target.before(dragged);
+      }
+    }
+  }, false);
+}
+
+function checkOrder(listId, quizIndex) {
+  const list = document.getElementById(listId);
+  const items = Array.from(list.querySelectorAll("li")).map(li => li.innerText.trim());
+  const correct = quizzes[quizIndex].correct;
+
+  let score = 0;
+
+  for (let i = 0; i < items.length; i++) {
+    if (items[i] === correct[i]) score++;
+  }
+
+  const result = document.getElementById(listId + "Result");
+
+  if (score === correct.length) {
+    result.innerText = "Perfect! / 完璧です！";
+    result.style.color = "green";
+  } else {
+    result.innerText = "Not quite. Try again. / まだ少し違います。もう一度試してください。 (" + score + "/" + correct.length + ")";
+    result.style.color = "#B00020";
+  }
+}
+</script>
